@@ -29,6 +29,7 @@ export default function Navbar() {
         <div className="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-neutral-400">
           <a href="#about" className="hover:text-white transition-colors">About</a>
           <a href="#aura" className="hover:text-white transition-colors">AURA</a>
+          <a href="#noke" className="hover:text-white transition-colors">NOKE</a>
           <a href="#builder" className="hover:text-white transition-colors">Builder</a>
           <a href="#connect" className="hover:text-white transition-colors">Contact</a>
         </div>

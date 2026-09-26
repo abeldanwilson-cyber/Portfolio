@@ -7,6 +7,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Builder from './components/Builder';
 import Product from './components/Product';
+import Noke from './components/Noke';
 import Connect from './components/Connect';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Hero />
         <About />
         <Product />
+        <Noke />
         <Builder />
         <Connect />
       </main>
