@@ -23,6 +23,13 @@ const HIGHLIGHTS = [
     desc: 'Crafting open-source software, experimental full-stack projects, and secure communication tools on GitHub.',
     link: 'https://github.com/abeldanwilson-cyber',
   },
+  {
+    icon: Sparkles,
+    tag: 'Artificial Intelligence',
+    title: 'NOKE AI Assistant',
+    desc: 'Built a 100% offline, privacy-first personal AI assistant named NOKE, capable of controlling PC, self-coding, and autonomous web research.',
+    link: 'https://github.com/abeldanwilson-cyber/NOKE-AI',
+  }
 ];
 
 export default function Builder() {
@@ -46,7 +53,7 @@ export default function Builder() {
       </motion.div>
 
       {/* Feature Cards Grid with Staggered Fade-in and Slide-up */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {HIGHLIGHTS.map((item, index) => {
           const Icon = item.icon;
           return (

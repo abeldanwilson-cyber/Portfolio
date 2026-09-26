@@ -23,7 +23,7 @@ export default function Hero() {
           className="flex flex-col items-center gap-6 mt-6 md:mt-10"
         >
           <p className="text-lg sm:text-2xl md:text-3xl text-neutral-300 font-light tracking-tight max-w-3xl mx-auto px-4">
-            Building AURA — private, modern messaging
+            Building AURA & NOKE — privacy-first apps and AI
           </p>
           
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 text-neutral-400 uppercase tracking-widest text-[11px] sm:text-xs font-semibold">
