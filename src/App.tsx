@@ -15,7 +15,7 @@ import Connect from './components/Connect';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#F7F5F0] text-[#121316]">
+      <div className="min-h-screen bg-[#F6F4EF] text-[#141413]">
         <Navbar />
         <main>
           <Hero />
