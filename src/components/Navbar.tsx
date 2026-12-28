@@ -18,30 +18,34 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const updateActiveSection = () => {
+      const scrollMarker = window.scrollY + Math.min(window.innerHeight * 0.35, 280);
+      let current = NAV_ITEMS[0].id;
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveSection(visible[0].target.id);
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= scrollMarker) {
+          current = item.id;
         }
-      },
-      {
-        rootMargin: '-28% 0px -55% 0px',
-        threshold: [0.05, 0.2, 0.4],
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        current = NAV_ITEMS[NAV_ITEMS.length - 1].id;
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {

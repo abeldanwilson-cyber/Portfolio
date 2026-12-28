@@ -14,6 +14,7 @@ import {
 import {
   NOKE_MARKETS,
   AURA_PROJECT,
+  AFTERIMAGE_PROJECT,
   OMNIWIRE_PROJECT,
   AI_STUDIO_EXPERIMENTS,
   EARLIER_PROJECT_NOKE_AI,
@@ -21,6 +22,7 @@ import {
 } from '../data/portfolioData';
 import NokeMarketsVisual from './visuals/NokeMarketsVisual';
 import AuraVisual from './visuals/AuraVisual';
+import AfterimageVisual from './visuals/AfterimageVisual';
 
 function ExperimentIcon({ kind }: { kind: ExperimentalProject['icon'] }) {
   switch (kind) {
@@ -248,7 +250,101 @@ export default function Projects() {
         </motion.article>
 
         {/* ============================================================
-            PROJECT 03 (OMNIWIRE GLOBAL) & PROJECT 04 (AI STUDIO EXPERIMENTS)
+            PROJECT 03 — AFTERIMAGE (Prominent Game Development Project)
+           ============================================================ */}
+        <motion.article
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.75, ease: [0.21, 0.47, 0.32, 0.98] }}
+          className="group relative rounded-[2rem] bg-gradient-to-br from-[#081224]/85 via-neutral-900/60 to-[#061824]/75 backdrop-blur-md border border-cyan-400/20 hover:border-cyan-300/35 transition-all duration-500 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.95)] overflow-hidden"
+        >
+          <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Content Column */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs text-cyan-400 font-semibold">
+                  {AFTERIMAGE_PROJECT.number}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-cyan-400/12 border border-cyan-400/25 text-cyan-300 font-mono text-[11px] uppercase tracking-wider font-medium">
+                  {AFTERIMAGE_PROJECT.category}
+                </span>
+                <span className="font-mono text-xs text-slate-400">
+                  {AFTERIMAGE_PROJECT.genre}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                  {AFTERIMAGE_PROJECT.name}
+                </h3>
+                <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-light">
+                  {AFTERIMAGE_PROJECT.summary}
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
+                  {AFTERIMAGE_PROJECT.mechanicDetail}
+                </p>
+              </div>
+
+              {/* Core Gameplay Features */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300/80 mb-3">
+                  Core Gameplay Features
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                  {AFTERIMAGE_PROJECT.coreFeatures.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-neutral-200"
+                    >
+                      <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Game Development Highlights */}
+              <div className="pt-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 mb-3">
+                  Game Development Highlights
+                </p>
+                <ul className="space-y-2">
+                  {AFTERIMAGE_PROJECT.developmentHighlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300 font-light"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-2" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Classification Badges */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                <span className="px-3 py-1 rounded-full bg-neutral-950/75 border border-cyan-400/20 font-mono text-[11px] text-cyan-200">
+                  {AFTERIMAGE_PROJECT.status}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-neutral-950/75 border border-white/10 font-mono text-[11px] text-neutral-200">
+                  {AFTERIMAGE_PROJECT.platform}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-neutral-950/75 border border-white/10 font-mono text-[11px] text-neutral-200">
+                  {AFTERIMAGE_PROJECT.type}
+                </span>
+              </div>
+            </div>
+
+            {/* Midnight-Blue & Cyan Visual Showcase Column */}
+            <div className="lg:col-span-6">
+              <AfterimageVisual />
+            </div>
+          </div>
+        </motion.article>
+
+        {/* ============================================================
+            PROJECT 04 (OMNIWIRE GLOBAL) & PROJECT 05 (AI STUDIO EXPERIMENTS)
            ============================================================ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           {/* PROJECT 03 — OMNIWIRE GLOBAL */}

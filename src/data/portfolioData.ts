@@ -91,8 +91,48 @@ export const AURA_PROJECT = {
   liveUrl: 'https://aurachat.ai.studio/',
 };
 
-export const OMNIWIRE_PROJECT = {
+export const AFTERIMAGE_PROJECT = {
   number: '03',
+  status: 'Original Game Development Project',
+  category: 'Game Development',
+  name: 'AFTERIMAGE',
+  genre: '2D Pixel-Art Puzzle Platformer',
+  platform: 'PC / Keyboard',
+  type: 'Single-player',
+  summary:
+    'AFTERIMAGE is an original 2D pixel-art puzzle platformer built around a unique time-recording and echo-replay mechanic.',
+  mechanicDetail:
+    'The player can record up to five seconds of their own movement and replay that recorded movement as a ghost-like echo. The echo helps solve puzzles, activate mechanisms, and overcome obstacles that cannot be completed through ordinary movement alone.',
+  coreFeatures: [
+    'Five-second movement recording system',
+    'Ghost / echo replay mechanic',
+    'Puzzle-solving gameplay',
+    'Interactive switches and pressure plates',
+    'Platforming challenges',
+    'Environmental obstacles and traps',
+    'Portal-based progression',
+    'Multi-level adventure campaign',
+    'Keyboard-based controls',
+    'Custom pixel-art visual direction',
+  ],
+  artDirection: [
+    'Midnight-blue environments',
+    'Cyan visual highlights',
+    'Atmospheric pixel-art environments',
+    'Custom animations and visual effects',
+    'Distinctive echo and player visual identities',
+  ],
+  developmentHighlights: [
+    'Designed an original gameplay mechanic',
+    'Developed a recording and replay-based puzzle system',
+    'Built interconnected levels and progression',
+    'Worked on environmental mechanics, animations, sound effects, and interactive objects',
+    'Expanded the game with new environments, puzzles, and challenges',
+  ],
+};
+
+export const OMNIWIRE_PROJECT = {
+  number: '04',
   name: 'OmniWire Global',
   date: 'August 2026',
   platform: 'Android Application',
@@ -100,7 +140,7 @@ export const OMNIWIRE_PROJECT = {
 };
 
 export const AI_STUDIO_EXPERIMENTS = {
-  number: '04',
+  number: '05',
   name: 'AI Studio Experimental Apps',
   date: 'October 2026',
   description:
