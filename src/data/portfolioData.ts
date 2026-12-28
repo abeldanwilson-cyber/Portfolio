@@ -4,61 +4,112 @@ export interface NavItem {
   href: string;
 }
 
-export interface JourneyEntry {
+export interface HeroFeaturedPreview {
   id: string;
-  date: string;
+  anchor: string;
+  index: string;
   title: string;
-  context?: string;
-  location?: string;
+  category: string;
   summary: string;
-  details?: string[];
+  accent: string;
 }
 
-export interface CredentialItem {
+export interface TimelineEvent {
+  id: string;
+  date: string;
+  title: string;
+  badge: string;
+  organisers?: string;
+  location?: string;
+  highlights?: string[];
+  topics?: string[];
+  description?: string;
+  featured?: boolean;
+}
+
+export interface CommunityMembership {
+  name: string;
+  role: string;
+  detail: string;
+}
+
+export interface ExperimentalProject {
   id: string;
   title: string;
-  date: string;
-  outcome: string;
-  note: string;
+  description: string;
+  icon: 'music' | 'video' | 'webgl';
 }
 
-export interface TechGroup {
+export interface TechCategory {
+  id: string;
+  number: string;
   title: string;
+  subtitle: string;
   items: string[];
 }
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
-  { id: 'work', label: 'Work', href: '#work' },
-  { id: 'journey', label: 'Journey', href: '#journey' },
-  { id: 'credentials', label: 'Credentials', href: '#credentials' },
-  { id: 'stack', label: 'Stack', href: '#stack' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'projects', label: 'Work', href: '#projects' },
+  { id: 'experience', label: 'Journey', href: '#experience' },
+  { id: 'certifications', label: 'Credentials', href: '#certifications' },
+  { id: 'tech-stack', label: 'Stack', href: '#tech-stack' },
+  { id: 'connect', label: 'Contact', href: '#connect' },
 ];
 
-/**
- * Optional local real-asset paths.
- * Replace `null` with the file path (e.g. '/portrait.jpg') once the real file is placed in `public/`.
- */
-export const REAL_ASSETS = {
-  portrait: null as string | null,
-  nokeMarketsScreenshot: null as string | null,
-  afterimagePrimaryScreenshot: null as string | null,
-  afterimageSecondaryLeft: null as string | null,
-  afterimageSecondaryRight: null as string | null,
-  auraScreenshot: null as string | null,
-  omniwireScreenshot: null as string | null,
-};
+export const HERO_FEATURED_PREVIEWS: HeroFeaturedPreview[] = [
+  {
+    id: 'noke-markets',
+    anchor: '#project-noke-markets',
+    index: '01',
+    title: 'NOKE Markets',
+    category: 'AI Fintech • Cloud Run',
+    summary:
+      'Gemini-powered NSE stock market analysis combining technical signals, historical data, and structured research briefs.',
+    accent: '#10B981',
+  },
+  {
+    id: 'afterimage',
+    anchor: '#project-afterimage',
+    index: '02',
+    title: 'AFTERIMAGE',
+    category: 'Original 2D Puzzle Platformer',
+    summary:
+      'Pixel-art puzzle platformer built around a five-second movement recording and ghost-echo replay mechanic.',
+    accent: '#22D3EE',
+  },
+  {
+    id: 'aura',
+    anchor: '#project-aura',
+    index: '03',
+    title: 'AURA',
+    category: 'Web & Android Messaging',
+    summary:
+      'Real-time individual chat and group messaging application built with React, Firebase, and Capacitor.',
+    accent: '#4F46E5',
+  },
+];
+
+export const ABOUT_INTERESTS = [
+  'Artificial intelligence',
+  'Software engineering',
+  'Cloud computing',
+  'Web development',
+  'Android development',
+  'Game development',
+  'Cybersecurity fundamentals',
+  'Experimental technology',
+];
 
 export const NOKE_MARKETS = {
-  index: '01',
+  number: '01',
+  status: 'Featured Showcase',
   name: 'NOKE Markets',
   date: 'November 2026',
-  subtitle: 'Gemini-powered NSE stock market analysis web application.',
-  narrative:
-    'Built to bring historical NSE market data, technical signals, and structured Gemini research briefs into a single readable research workspace, deployed on Google Cloud Run in Mumbai (asia-south1).',
-  capabilities: [
+  description:
+    'A Gemini-powered NSE stock market analysis web application combining technical market signals, historical market data, and AI-generated research insights.',
+  features: [
     'Gemini-powered market analysis',
     'Technical signals',
     'AI research briefs',
@@ -70,34 +121,37 @@ export const NOKE_MARKETS = {
     'Data caching',
     'Reliability verdicts',
   ],
-  stack: ['Python', 'FastAPI', 'yfinance', 'Gemini API', 'Google Cloud Run'],
+  technologies: ['Python', 'FastAPI', 'yfinance', 'Gemini API', 'Google Cloud Run'],
   deployment: 'Google Cloud Run — asia-south1',
   githubUrl: 'https://github.com/abeldanwilson-cyber/NOKE_TRADING_DEMO',
-  note: 'Informational research tool — not a regulated investment advisory service.',
+  disclaimer:
+    'Built as an informational financial research application — not a regulated investment advisory service.',
 };
 
-export const AFTERIMAGE = {
-  index: '02',
-  name: 'AFTERIMAGE',
+export const AFTERIMAGE_PROJECT = {
+  number: '02',
+  status: 'Original Game Development Project',
   category: 'Game Development',
+  name: 'AFTERIMAGE',
   genre: '2D Pixel-Art Puzzle Platformer',
   platform: 'PC / Keyboard',
   type: 'Single-player',
-  lead: 'An original 2D pixel-art puzzle platformer built around a five-second movement recording and echo-replay mechanic.',
-  story:
-    'The player records up to five seconds of their own movement and replays it as a ghost-like echo. Working alongside your own past movement opens solutions to puzzles, switches, pressure plates, and environmental obstacles that cannot be cleared through ordinary platforming alone.',
-  gameplay: [
+  summary:
+    'An original pixel-art puzzle platformer built around a five-second movement recording and echo-replay mechanic.',
+  mechanicDetail:
+    'The player records their movement and replays it as a ghost-like echo to solve puzzles, activate mechanisms, and overcome obstacles.',
+  coreFeatures: [
     'Five-second movement recording',
     'Ghost / echo replay',
-    'Puzzle solving',
-    'Switches and pressure plates',
+    'Puzzle-solving gameplay',
+    'Interactive switches',
+    'Pressure plates',
     'Platforming challenges',
     'Environmental obstacles and traps',
-    'Portal progression',
-    'Multi-level adventure',
+    'Portal-based progression',
+    'Multi-level adventure campaign',
     'Keyboard controls',
-    'Custom pixel art',
-    'Custom animations and effects',
+    'Custom pixel-art visual direction',
   ],
   artDirection: [
     'Midnight-blue environments',
@@ -106,7 +160,7 @@ export const AFTERIMAGE = {
     'Custom animations and effects',
     'Distinct player and echo identities',
   ],
-  development: [
+  developmentHighlights: [
     'Original gameplay mechanic',
     'Recording and replay-based puzzle system',
     'Interconnected levels and progression',
@@ -117,175 +171,173 @@ export const AFTERIMAGE = {
   ],
 };
 
-export const AURA = {
-  index: '03',
+export const AURA_PROJECT = {
+  number: '03',
+  status: 'Featured Product',
   name: 'AURA',
   date: 'August 2026',
-  subtitle: 'Real-time chat and group messaging application for Web and Android.',
-  features: ['Real-time chat', 'Group messaging', 'Web application', 'Android application'],
-  stack: ['React', 'Firebase', 'Capacitor'],
+  description:
+    'A real-time chat and group messaging application for Web and Android.',
+  features: [
+    'Real-time chat',
+    'Group messaging',
+    'Web application',
+    'Android application',
+  ],
+  technologies: ['React', 'Firebase', 'Capacitor'],
   liveUrl: 'https://aurachat.ai.studio/',
 };
 
-export const OMNIWIRE = {
-  index: '04',
+export const OMNIWIRE_PROJECT = {
+  number: '04',
   name: 'OmniWire Global',
   date: 'August 2026',
-  platform: 'Android',
+  platform: 'Android Application',
   description: 'An Android global news application.',
 };
 
 export const AI_STUDIO_EXPERIMENTS = {
-  index: '05',
-  name: 'AI Studio Experiments',
+  number: '05',
+  name: 'AI Studio Experimental Apps',
   date: 'October 2026',
-  intro:
-    'A collection of three browser-based software experiments built to explore audio, video timelines, and offline 3D rendering.',
-  items: [
+  description:
+    'Three browser-based experimental technology prototypes exploring audio transcription, video editing, and offline 3D graphics.',
+  experiments: [
     {
-      id: 'sheet-music',
+      id: 'sheet-music-transcriber',
       title: 'Kinetic Guitar & Drum Sheet Music Transcriber',
-      summary: 'Browser-based kinetic guitar and drum sheet music transcriber.',
-      motif: 'notation' as const,
+      description: 'Browser-based kinetic guitar and drum sheet music transcriber.',
+      icon: 'music',
     },
     {
-      id: 'video-editor',
+      id: 'web-video-editor',
       title: 'Multi-track Web Video Editor',
-      summary: 'Browser-based multi-track video editing experiment.',
-      motif: 'timeline' as const,
+      description: 'Multi-track web video editor running directly in the browser.',
+      icon: 'video',
     },
     {
-      id: 'webgl-game',
+      id: 'webgl-battle-royale',
       title: 'Offline 3D WebGL Battle Royale Game',
-      summary: 'Experimental offline 3D browser game built with WebGL.',
-      motif: 'wireframe' as const,
+      description: 'Offline 3D WebGL battle royale game experiment.',
+      icon: 'webgl',
     },
-  ],
+  ] as ExperimentalProject[],
 };
 
-export const ARCHIVE_NOKE_AI = {
+export const EARLIER_PROJECT_NOKE_AI = {
   name: 'NOKE AI Assistant',
-  description: 'Earlier open-source offline Python personal AI assistant on GitHub.',
+  tag: 'Open-Source Archive',
+  description:
+    'Earlier open-source offline Python personal AI assistant repository on GitHub.',
   githubUrl: 'https://github.com/abeldanwilson-cyber/NOKE-AI',
 };
 
-export const EDUCATION = {
-  degree: 'BCA (IoT Elective)',
-  fullDegree: 'Bachelor of Computer Applications — Internet of Things Elective',
-  institution: 'Koshys Institute of Management, Bengaluru',
-  period: '2025–2028',
-  status: 'Ongoing',
-};
-
-export const INTERESTS = [
-  'AI',
-  'Software development',
-  'Cloud',
-  'Web',
-  'Android',
-  'Game development',
-  'Cybersecurity fundamentals',
-  'Experimental technology',
-];
-
-export const JOURNEY_2026: JourneyEntry[] = [
+export const TIMELINE_EVENTS_2026: TimelineEvent[] = [
   {
-    id: 'cloud-labs',
+    id: 'cloud-technical-series',
     date: 'December 2026',
-    title: 'Cloud Technical Series: Labs OnAir Edition',
-    summary: 'Completed hands-on technical labs and earned the Labs OnAir Edition badge.',
+    title: 'Cloud Technical Series — Labs OnAir Edition',
+    badge: 'Badge Earned',
+    description: 'Earned the Labs OnAir Edition badge.',
   },
   {
-    id: 'devfest-workshops',
+    id: 'virtual-devfest-ai-agent-workshops',
     date: 'December 2026',
     title: '12-Hour Virtual DevFest & AI Agent Workshops',
-    summary: 'Participated in technical workshops focused on modern Gemini and agent engineering.',
-    details: ['Gemini Decisions API', 'Multimodal agent design', 'Agentic workflows'],
+    badge: 'Workshop Participant',
+    topics: ['Gemini Decisions API', 'Multimodal agent design', 'Agentic workflows'],
   },
   {
     id: 'gemini-4-sprints',
     date: 'November 2026',
     title: 'Gemini 4 Sprints',
-    context: 'Google DeepMind / Google Cloud',
+    badge: 'Shortlisted Builder',
+    organisers: 'Google DeepMind & Google Cloud',
     location: 'Bengaluru',
-    summary:
-      'Shortlisted builder. Built NOKE Markets and deployed the application on Google Cloud Run.',
+    featured: true,
+    highlights: [
+      'Shortlisted builder',
+      'Built NOKE Markets',
+      'Deployed NOKE Markets on Google Cloud Run',
+    ],
   },
   {
-    id: 'ai-studio-october',
-    date: 'October 2026',
-    title: 'AI Studio Browser Experiments',
-    summary:
-      'Built three standalone browser experiments across music sheet transcription, multi-track video editing, and offline 3D WebGL gameplay.',
-  },
-  {
-    id: 'build-with-gemini',
+    id: 'build-with-gemini-session',
     date: 'September 2026',
-    title: 'Google Cloud "Build with Gemini" Developer Session',
+    title: 'Google Cloud — Build with Gemini Developer Session',
+    badge: 'Developer Session',
     location: 'Bengaluru',
-    summary: 'Participated in the developer session in Bengaluru.',
-  },
-  {
-    id: 'aura-omniwire',
-    date: 'August 2026',
-    title: 'AURA & OmniWire Global',
-    summary:
-      'Built AURA for Web and Android real-time messaging alongside OmniWire Global for Android.',
+    description: 'Participated in the Bengaluru developer session.',
   },
 ];
 
-export const COMMUNITY_ITEMS = [
+export const ONGOING_COMMUNITIES: CommunityMembership[] = [
   {
     name: 'Masar by Google',
-    detail: 'Developer community member.',
+    role: 'Member',
+    detail: 'Masar by Google developer community member.',
   },
   {
-    name: 'GDG Bengaluru',
-    detail: 'Active participant in Google Developer Groups Bengaluru.',
+    name: 'Google Developer Groups (GDG)',
+    role: 'Active Participant',
+    detail: 'Active Google Developer Groups (GDG) Bengaluru participant.',
   },
   {
     name: 'GitHub Universe 2026',
+    role: 'Attendee',
     detail: 'Attended GitHub Universe 2026.',
   },
 ];
 
-export const CREDENTIALS: CredentialItem[] = [
+export const CERTIFICATIONS_AND_PROGRAMS = [
   {
-    id: 'digital-edge',
+    id: 'digital-edge-101',
+    type: 'Certification',
     title: 'Digital Edge 101 Certification',
     date: 'July 2026',
-    outcome: '100% score',
-    note: 'Completed certification assessment with a 100% score.',
+    highlightLabel: 'Score',
+    highlightValue: '100%',
+    detail: 'Achieved a 100% score on the Digital Edge 101 certification.',
   },
   {
-    id: 'handshake-ai',
+    id: 'handshake-ai-fellowship',
+    type: 'Assessment Milestone',
     title: 'Handshake AI Fellowship',
     date: 'September 2026',
-    outcome: 'Onboarding assessments completed',
-    note: 'Completed onboarding assessments for the program.',
-  },
-  {
-    id: 'labs-onair',
-    title: 'Cloud Technical Series: Labs OnAir Edition',
-    date: 'December 2026',
-    outcome: 'Badge earned',
-    note: 'Earned badge upon completing the Labs OnAir Edition technical series.',
+    highlightLabel: 'Status',
+    highlightValue: 'Onboarding Assessments',
+    detail: 'Completed onboarding assessments.',
   },
 ];
 
-export const TECH_STACK: TechGroup[] = [
+export const EDUCATION_INFO = {
+  institution: 'Koshys Institute of Management, Bengaluru',
+  program: 'Bachelor of Computer Applications (BCA)',
+  elective: 'IoT Elective',
+  period: '2025–2028',
+  status: 'Ongoing',
+};
+
+export const TECH_STACK_CATEGORIES: TechCategory[] = [
   {
+    id: 'ai-cloud',
+    number: '01',
     title: 'AI & Cloud',
+    subtitle: 'Foundation model APIs, agent tooling, and serverless cloud platforms',
     items: ['Gemini API', 'Google AI Studio', 'Google Cloud Run', 'ADK', 'Firebase'],
   },
   {
+    id: 'development',
+    number: '02',
     title: 'Development',
+    subtitle: 'Core languages, web frameworks, and cross-platform mobile tooling',
     items: [
       'Python',
       'FastAPI',
       'JavaScript',
       'React',
-      'HTML/CSS',
+      'HTML',
+      'CSS',
       'Capacitor',
       'C',
       'Java',
@@ -294,28 +346,37 @@ export const TECH_STACK: TechGroup[] = [
     ],
   },
   {
+    id: 'security-networking',
+    number: '03',
     title: 'Security & Networking',
+    subtitle: 'Encrypted DNS resolvers, virtualization, and security-focused Linux systems',
     items: [
       'DNS-over-HTTPS',
-      'AdGuard',
-      'Cloudflare',
+      'AdGuard DNS',
+      'Cloudflare DNS',
       'VirtualBox',
       'Linux',
-      'Kali',
+      'Kali Linux',
       'Tails',
     ],
   },
 ];
 
-export const FOOTER_COMMUNITY_NOTES = [
-  'Official BGMI Reviewer',
-  'Google Maps Local Guide',
+export const COMMUNITY_RECOGNITION = [
+  {
+    title: 'Official BGMI Reviewer',
+    category: 'Gaming Community',
+  },
+  {
+    title: 'Google Maps Local Guide',
+    category: 'Local Contributions',
+  },
 ];
 
-export const CONTACT_LINKS = {
+export const VERIFIED_CONTACT = {
   email: 'abeldanwilson@gmail.com',
   github: 'https://github.com/abeldanwilson-cyber',
   linkedin: 'https://www.linkedin.com/in/abel-dan-wilson-b0b043395',
-  x: 'https://x.com/AbelDanWilson',
   instagram: 'https://www.instagram.com/ab_el.____',
+  x: 'https://x.com/AbelDanWilson',
 };
