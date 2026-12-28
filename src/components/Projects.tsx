@@ -1,37 +1,37 @@
 import { motion } from 'motion/react';
 import {
   ArrowUpRight,
-  Cloud,
-  Github,
-  Smartphone,
-  Sparkles,
-  Music,
-  Film,
   Box,
   Check,
+  Cloud,
+  Film,
+  Github,
+  Music,
+  Smartphone,
+  Sparkles,
   Terminal,
 } from 'lucide-react';
 import {
-  NOKE_MARKETS,
-  AURA_PROJECT,
   AFTERIMAGE_PROJECT,
-  OMNIWIRE_PROJECT,
   AI_STUDIO_EXPERIMENTS,
+  AURA_PROJECT,
   EARLIER_PROJECT_NOKE_AI,
+  NOKE_MARKETS,
+  OMNIWIRE_PROJECT,
   type ExperimentalProject,
 } from '../data/portfolioData';
 import NokeMarketsVisual from './visuals/NokeMarketsVisual';
-import AuraVisual from './visuals/AuraVisual';
 import AfterimageVisual from './visuals/AfterimageVisual';
+import AuraVisual from './visuals/AuraVisual';
 
 function ExperimentIcon({ kind }: { kind: ExperimentalProject['icon'] }) {
   switch (kind) {
     case 'music':
-      return <Music className="w-4 h-4 text-amber-400" />;
+      return <Music className="w-4 h-4 text-[#D95D39]" />;
     case 'video':
-      return <Film className="w-4 h-4 text-amber-400" />;
+      return <Film className="w-4 h-4 text-[#D95D39]" />;
     case 'webgl':
-      return <Box className="w-4 h-4 text-amber-400" />;
+      return <Box className="w-4 h-4 text-[#D95D39]" />;
   }
 }
 
@@ -39,454 +39,495 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto"
+      className="relative paper-surface py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-12"
     >
-      <div className="section-divider h-px w-full mb-20 sm:mb-24" />
-
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16"
-      >
-        <div>
-          <p className="text-amber-500 font-mono text-xs uppercase tracking-[0.2em] font-semibold mb-3">
-            02 / Selected Work
-          </p>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-[1.02]">
-            Featured <span className="text-gradient">Projects.</span>
-          </h2>
-        </div>
-        <p className="text-sm sm:text-base text-neutral-400 max-w-md font-light leading-relaxed">
-          From Gemini-powered market intelligence and cross-platform messaging to
-          Android apps and creative browser experiments.
-        </p>
-      </motion.div>
-
-      <div className="space-y-8 sm:space-y-10">
-        {/* ============================================================
-            PROJECT 01 — NOKE MARKETS (Primary Featured Project)
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 26 }}
+      <div className="max-w-7xl mx-auto">
+        {/* Section Index Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.75, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="group relative rounded-[2rem] bg-gradient-to-br from-neutral-900/75 via-neutral-900/50 to-[#081210]/70 backdrop-blur-md border border-emerald-500/20 hover:border-emerald-400/35 transition-all duration-500 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.95)] overflow-hidden"
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-10 border-b border-[#121316]/10 font-mono text-xs uppercase tracking-[0.18em] text-[#52555E]"
         >
-          <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Content Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono text-xs text-emerald-400 font-semibold">
-                  {NOKE_MARKETS.number}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-emerald-300 font-mono text-[11px] uppercase tracking-wider font-medium">
-                  {NOKE_MARKETS.status}
-                </span>
-                <span className="font-mono text-xs text-neutral-400">
-                  {NOKE_MARKETS.date}
-                </span>
-              </div>
+          <span className="text-[#D95D39]">02 / Featured Project Showcase</span>
+          <span>Bespoke Presentations</span>
+        </motion.div>
 
-              <div>
-                <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3">
-                  {NOKE_MARKETS.name}
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-light">
-                  {NOKE_MARKETS.description}
-                </p>
-              </div>
+        {/* Editorial Headline & Quick Jump Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-18"
+        >
+          <div className="max-w-2xl">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.035em] leading-[1.02] text-[#121316]">
+              Selected{' '}
+              <span className="font-editorial italic font-normal text-[#D95D39]">
+                Work.
+              </span>
+            </h2>
+            <p className="text-base sm:text-lg text-[#52555E] font-normal leading-relaxed mt-4">
+              Each major project is presented in its own environment — spanning
+              AI-powered market research, original game mechanics, real-time
+              messaging, and browser experiments.
+            </p>
+          </div>
 
-              {/* Verified Features */}
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 mb-3">
-                  Key Capabilities
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-                  {NOKE_MARKETS.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2 text-xs sm:text-sm text-neutral-200"
-                    >
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+            <a
+              href="#project-noke-markets"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#121316]/12 text-[#121316] hover:border-[#121316]/35 transition-colors"
+            >
+              01 NOKE Markets
+            </a>
+            <a
+              href="#project-afterimage"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#121316]/12 text-[#121316] hover:border-[#121316]/35 transition-colors"
+            >
+              02 AFTERIMAGE
+            </a>
+            <a
+              href="#project-aura"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#121316]/12 text-[#121316] hover:border-[#121316]/35 transition-colors"
+            >
+              03 AURA
+            </a>
+            <a
+              href="#project-other"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#121316]/12 text-[#121316] hover:border-[#121316]/35 transition-colors"
+            >
+              04–05 Gallery
+            </a>
+          </div>
+        </motion.div>
 
-              {/* Deployment & Tech Stack */}
-              <div className="space-y-3 pt-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs text-neutral-300">
-                  <Cloud className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="font-mono text-[11px]">
-                    Deployed: {NOKE_MARKETS.deployment}
+        <div className="space-y-12 sm:space-y-16">
+          {/* ============================================================
+              FEATURED PROJECT 01 — NOKE MARKETS (Dark Fintech Studio Chapter)
+             ============================================================ */}
+          <motion.article
+            id="project-noke-markets"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="scroll-mt-24 rounded-[2.25rem] bg-[#0B0F12] text-[#F5F4F0] border border-[#121316]/15 shadow-[0_32px_80px_-34px_rgba(11,15,18,0.55)] overflow-hidden"
+          >
+            <div className="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Narrative & Capabilities */}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-xs font-semibold text-emerald-400">
+                    {NOKE_MARKETS.number}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+                    {NOKE_MARKETS.status}
+                  </span>
+                  <span className="font-mono text-xs text-neutral-400">
+                    {NOKE_MARKETS.date}
                   </span>
                 </div>
 
+                <div>
+                  <h3 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-tight text-white mb-3">
+                    {NOKE_MARKETS.name}
+                  </h3>
+                  <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
+                    {NOKE_MARKETS.description}
+                  </p>
+                </div>
+
+                {/* Verified Capabilities */}
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-3">
+                    Verified Capabilities
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                    {NOKE_MARKETS.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-neutral-200"
+                      >
+                        <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Deployment & Technology Stack */}
+                <div className="space-y-3 pt-1">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-neutral-200">
+                    <Cloud className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>Deployed: {NOKE_MARKETS.deployment}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {NOKE_MARKETS.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-neutral-200"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Verified GitHub Link & Disclaimer */}
+                <div className="pt-2 space-y-3">
+                  <a
+                    href={NOKE_MARKETS.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-[#06110C] font-bold text-xs uppercase tracking-[0.14em] hover:bg-emerald-400 transition-all duration-300 hover:-translate-y-0.5"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>View Repository</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <p className="text-[11px] text-neutral-500 leading-relaxed">
+                    {NOKE_MARKETS.disclaimer}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Financial Research Visual */}
+              <div className="lg:col-span-6">
+                <NokeMarketsVisual />
+              </div>
+            </div>
+          </motion.article>
+
+          {/* ============================================================
+              FEATURED PROJECT 02 — AFTERIMAGE (Wide Immersive Midnight Game Chapter)
+             ============================================================ */}
+          <motion.article
+            id="project-afterimage"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="scroll-mt-24 rounded-[2.25rem] bg-[#060D1C] text-[#F0F7FF] border border-cyan-400/20 shadow-[0_32px_80px_-34px_rgba(6,13,28,0.6)] overflow-hidden"
+          >
+            <div className="p-6 sm:p-10 lg:p-12 space-y-10">
+              {/* Top Wide Split: Story & Interactive Echo Stage */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-mono text-xs font-semibold text-cyan-400">
+                      {AFTERIMAGE_PROJECT.number}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-cyan-400/12 border border-cyan-400/25 font-mono text-[11px] uppercase tracking-wider text-cyan-300">
+                      {AFTERIMAGE_PROJECT.category}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-none text-white mb-2.5">
+                      {AFTERIMAGE_PROJECT.name}
+                    </h3>
+                    <p className="font-editorial italic text-xl sm:text-2xl text-cyan-300/95">
+                      {AFTERIMAGE_PROJECT.genre}
+                    </p>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-slate-200 font-light leading-relaxed">
+                    {AFTERIMAGE_PROJECT.summary}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
+                    {AFTERIMAGE_PROJECT.mechanicDetail}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-cyan-400/20 font-mono text-[11px] text-cyan-200">
+                      {AFTERIMAGE_PROJECT.status}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
+                      {AFTERIMAGE_PROJECT.platform}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
+                      {AFTERIMAGE_PROJECT.type}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <AfterimageVisual />
+                </div>
+              </div>
+
+              {/* Bottom Structured Breakdown: Core Features + Development Highlights */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-cyan-400/15">
+                <div className="lg:col-span-7">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300 mb-4">
+                    Verified Gameplay Features
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                    {AFTERIMAGE_PROJECT.coreFeatures.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-200"
+                      >
+                        <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 mb-4">
+                    Development Highlights
+                  </p>
+                  <ul className="space-y-2.5">
+                    {AFTERIMAGE_PROJECT.developmentHighlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 font-light"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-2" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* ============================================================
+              FEATURED PROJECT 03 — AURA (Crisp Gallery-White Product Showcase)
+             ============================================================ */}
+          <motion.article
+            id="project-aura"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="scroll-mt-24 rounded-[2.25rem] bg-white text-[#121316] border border-[#121316]/12 shadow-[0_24px_60px_-32px_rgba(18,19,22,0.18)] overflow-hidden"
+          >
+            <div className="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Interactive Messaging Visual */}
+              <div className="lg:col-span-6 order-2 lg:order-1">
+                <AuraVisual />
+              </div>
+
+              {/* Right Editorial Story */}
+              <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-xs font-semibold text-indigo-600">
+                    {AURA_PROJECT.number}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 font-mono text-[11px] uppercase tracking-wider text-indigo-700">
+                    {AURA_PROJECT.status}
+                  </span>
+                  <span className="font-mono text-xs text-[#52555E]">
+                    {AURA_PROJECT.date}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#121316] mb-3">
+                    {AURA_PROJECT.name}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#52555E] leading-relaxed">
+                    {AURA_PROJECT.description}
+                  </p>
+                </div>
+
+                {/* Verified Features */}
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#52555E] mb-3">
+                    Verified Features
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {AURA_PROJECT.features.map((feature) => (
+                      <div
+                        key={feature}
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#121316]/[0.08] text-xs sm:text-sm font-medium text-[#121316]"
+                      >
+                        <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Technology Badges */}
                 <div className="flex flex-wrap gap-2">
-                  {NOKE_MARKETS.technologies.map((tech) => (
+                  {AURA_PROJECT.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 rounded-full bg-neutral-950/70 border border-white/10 font-mono text-[11px] text-neutral-200"
+                      className="px-3.5 py-1 rounded-full bg-[#EFECE5] border border-[#121316]/10 font-mono text-[11px] text-[#121316]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              {/* Actions & Disclaimer */}
-              <div className="pt-2 space-y-3">
-                <a
-                  href={NOKE_MARKETS.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 text-neutral-950 font-bold text-xs uppercase tracking-[0.14em] hover:bg-emerald-400 transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>View Repository</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <p className="text-[11px] text-neutral-500 leading-relaxed">
-                  {NOKE_MARKETS.disclaimer}
-                </p>
-              </div>
-            </div>
-
-            {/* Fintech Visual Column */}
-            <div className="lg:col-span-6">
-              <NokeMarketsVisual />
-            </div>
-          </div>
-        </motion.article>
-
-        {/* ============================================================
-            PROJECT 02 — AURA (Second Featured Project)
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.75, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="group relative rounded-[2rem] bg-gradient-to-br from-neutral-900/75 via-neutral-900/50 to-[#141009]/70 backdrop-blur-md border border-amber-500/20 hover:border-amber-400/35 transition-all duration-500 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.95)] overflow-hidden"
-        >
-          <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Visual Column (Left on Desktop for Editorial Rhythm) */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <AuraVisual />
-            </div>
-
-            {/* Content Column */}
-            <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono text-xs text-amber-400 font-semibold">
-                  {AURA_PROJECT.number}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-amber-500/12 border border-amber-500/25 text-amber-300 font-mono text-[11px] uppercase tracking-wider font-medium">
-                  {AURA_PROJECT.status}
-                </span>
-                <span className="font-mono text-xs text-neutral-400">
-                  {AURA_PROJECT.date}
-                </span>
-              </div>
-
-              <div>
-                <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3">
-                  {AURA_PROJECT.name}
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-light">
-                  {AURA_PROJECT.description}
-                </p>
-              </div>
-
-              {/* Verified Features */}
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 mb-3">
-                  Core Features
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {AURA_PROJECT.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-neutral-200"
-                    >
-                      <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Tech Stack */}
-              <div className="flex flex-wrap gap-2">
-                {AURA_PROJECT.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 rounded-full bg-neutral-950/70 border border-white/10 font-mono text-[11px] text-neutral-200"
+                {/* Preserved Live Web App Link */}
+                <div className="pt-1">
+                  <a
+                    href={AURA_PROJECT.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#121316] text-[#F7F5F0] font-semibold text-xs uppercase tracking-[0.14em] hover:bg-indigo-600 transition-all duration-300 hover:-translate-y-0.5"
                   >
-                    {tech}
-                  </span>
-                ))}
+                    <span>Open AURA</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
-
-              {/* Preserved Live Link */}
-              <div className="pt-1">
-                <a
-                  href={AURA_PROJECT.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 text-neutral-950 font-bold text-xs uppercase tracking-[0.14em] hover:bg-amber-400 transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  <span>Open AURA</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </motion.article>
-
-        {/* ============================================================
-            PROJECT 03 — AFTERIMAGE (Prominent Game Development Project)
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.75, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="group relative rounded-[2rem] bg-gradient-to-br from-[#081224]/85 via-neutral-900/60 to-[#061824]/75 backdrop-blur-md border border-cyan-400/20 hover:border-cyan-300/35 transition-all duration-500 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.95)] overflow-hidden"
-        >
-          <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Content Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono text-xs text-cyan-400 font-semibold">
-                  {AFTERIMAGE_PROJECT.number}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-cyan-400/12 border border-cyan-400/25 text-cyan-300 font-mono text-[11px] uppercase tracking-wider font-medium">
-                  {AFTERIMAGE_PROJECT.category}
-                </span>
-                <span className="font-mono text-xs text-slate-400">
-                  {AFTERIMAGE_PROJECT.genre}
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-                  {AFTERIMAGE_PROJECT.name}
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-light">
-                  {AFTERIMAGE_PROJECT.summary}
-                </p>
-                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
-                  {AFTERIMAGE_PROJECT.mechanicDetail}
-                </p>
-              </div>
-
-              {/* Core Gameplay Features */}
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300/80 mb-3">
-                  Core Gameplay Features
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-                  {AFTERIMAGE_PROJECT.coreFeatures.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2 text-xs sm:text-sm text-neutral-200"
-                    >
-                      <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Game Development Highlights */}
-              <div className="pt-1">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 mb-3">
-                  Game Development Highlights
-                </p>
-                <ul className="space-y-2">
-                  {AFTERIMAGE_PROJECT.developmentHighlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300 font-light"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-2" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Classification Badges */}
-              <div className="flex flex-wrap gap-2 pt-1">
-                <span className="px-3 py-1 rounded-full bg-neutral-950/75 border border-cyan-400/20 font-mono text-[11px] text-cyan-200">
-                  {AFTERIMAGE_PROJECT.status}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-neutral-950/75 border border-white/10 font-mono text-[11px] text-neutral-200">
-                  {AFTERIMAGE_PROJECT.platform}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-neutral-950/75 border border-white/10 font-mono text-[11px] text-neutral-200">
-                  {AFTERIMAGE_PROJECT.type}
-                </span>
-              </div>
-            </div>
-
-            {/* Midnight-Blue & Cyan Visual Showcase Column */}
-            <div className="lg:col-span-6">
-              <AfterimageVisual />
-            </div>
-          </div>
-        </motion.article>
-
-        {/* ============================================================
-            PROJECT 04 (OMNIWIRE GLOBAL) & PROJECT 05 (AI STUDIO EXPERIMENTS)
-           ============================================================ */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          {/* PROJECT 03 — OMNIWIRE GLOBAL */}
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.65, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="lg:col-span-4 glass-panel p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-white/15 transition-colors"
-          >
-            <div className="space-y-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs text-amber-400 font-semibold">
-                  {OMNIWIRE_PROJECT.number}
-                </span>
-                <span className="font-mono text-xs text-neutral-400">
-                  {OMNIWIRE_PROJECT.date}
-                </span>
-              </div>
-
-              <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-amber-400">
-                <Smartphone className="w-5 h-5" />
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold tracking-tight text-white mb-2.5">
-                  {OMNIWIRE_PROJECT.name}
-                </h3>
-                <p className="text-sm text-neutral-300 leading-relaxed font-light">
-                  {OMNIWIRE_PROJECT.description}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-neutral-300">
-                {OMNIWIRE_PROJECT.platform}
-              </span>
             </div>
           </motion.article>
 
-          {/* PROJECT 04 — AI STUDIO EXPERIMENTAL APPS */}
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="lg:col-span-8 glass-panel p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-white/15 transition-colors"
-          >
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs text-amber-400 font-semibold">
-                    {AI_STUDIO_EXPERIMENTS.number}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[11px] text-neutral-300">
-                    <Sparkles className="w-3 h-3 text-amber-400" />
-                    Experimental Collection
-                  </span>
-                </div>
-                <span className="font-mono text-xs text-neutral-400">
-                  {AI_STUDIO_EXPERIMENTS.date}
-                </span>
-              </div>
-
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
-                  {AI_STUDIO_EXPERIMENTS.name}
-                </h3>
-                <p className="text-sm text-neutral-300 leading-relaxed font-light max-w-2xl">
-                  {AI_STUDIO_EXPERIMENTS.description}
-                </p>
-              </div>
+          {/* ============================================================
+              OTHER PROJECTS — OMNIWIRE GLOBAL & EXPERIMENTAL GALLERY
+             ============================================================ */}
+          <div id="project-other" className="scroll-mt-24 space-y-6 pt-2">
+            <div className="flex items-center justify-between gap-4">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#52555E]">
+                Other Projects &amp; Experimental Gallery
+              </p>
+              <span className="h-px flex-1 bg-[#121316]/10 hidden sm:block" />
             </div>
 
-            {/* Three Experiments Sub-Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {AI_STUDIO_EXPERIMENTS.experiments.map((exp, idx) => (
-                <div
-                  key={exp.id}
-                  className="p-4 sm:p-5 rounded-2xl bg-neutral-950/65 border border-white/[0.07] hover:border-amber-500/25 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-                        <ExperimentIcon kind={exp.icon} />
-                      </div>
-                      <span className="font-mono text-[10px] text-neutral-500">
-                        EXP 0{idx + 1}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              {/* 04 — OmniWire Global */}
+              <motion.article
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6 }}
+                className="lg:col-span-4 editorial-card-light p-7 sm:p-8 flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#52555E]">
+                    <span className="text-[#D95D39] font-semibold">
+                      {OMNIWIRE_PROJECT.number}
+                    </span>
+                    <span>{OMNIWIRE_PROJECT.date}</span>
+                  </div>
+
+                  <div className="w-12 h-12 rounded-2xl bg-[#EFECE5] border border-[#121316]/10 flex items-center justify-center text-[#121316]">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl font-bold tracking-tight text-[#121316] mb-2">
+                      {OMNIWIRE_PROJECT.name}
+                    </h3>
+                    <p className="text-sm text-[#52555E] leading-relaxed">
+                      {OMNIWIRE_PROJECT.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#121316]/[0.08]">
+                  <span className="px-3 py-1 rounded-full bg-[#EFECE5] border border-[#121316]/10 font-mono text-[11px] text-[#121316]">
+                    {OMNIWIRE_PROJECT.platform}
+                  </span>
+                </div>
+              </motion.article>
+
+              {/* 05 — AI Studio Experimental Apps Gallery */}
+              <motion.article
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.65, delay: 0.06 }}
+                className="lg:col-span-8 rounded-3xl bg-[#EFECE5] border border-[#121316]/10 p-7 sm:p-8 flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-xs font-semibold text-[#D95D39]">
+                        {AI_STUDIO_EXPERIMENTS.number}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#121316]/10 font-mono text-[10px] uppercase tracking-wider text-[#121316]">
+                        <Sparkles className="w-3 h-3 text-[#D95D39]" />
+                        Experimental Technology Gallery
                       </span>
                     </div>
-                    <h4 className="text-sm font-semibold text-white leading-snug">
-                      {exp.title}
-                    </h4>
+                    <span className="font-mono text-xs text-[#52555E]">
+                      {AI_STUDIO_EXPERIMENTS.date}
+                    </span>
                   </div>
-                  <p className="text-xs text-neutral-400 leading-relaxed">
-                    {exp.description}
+
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#121316]">
+                    {AI_STUDIO_EXPERIMENTS.name}
+                  </h3>
+                  <p className="text-sm text-[#52555E] leading-relaxed max-w-2xl">
+                    {AI_STUDIO_EXPERIMENTS.description}
                   </p>
                 </div>
-              ))}
-            </div>
-          </motion.article>
-        </div>
 
-        {/* Preserved Earlier Open-Source Project (Compact Row) */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6 }}
-          className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-        >
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-neutral-300 shrink-0">
-              <Terminal className="w-4 h-4" />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                  {AI_STUDIO_EXPERIMENTS.experiments.map((exp, idx) => (
+                    <div
+                      key={exp.id}
+                      className="p-5 rounded-2xl bg-white border border-[#121316]/[0.09] hover:border-[#D95D39]/40 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div className="w-9 h-9 rounded-xl bg-[#F7F5F0] border border-[#121316]/10 flex items-center justify-center">
+                            <ExperimentIcon kind={exp.icon} />
+                          </div>
+                          <span className="font-mono text-[10px] text-[#52555E]">
+                            EXP 0{idx + 1}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-bold text-[#121316] leading-snug">
+                          {exp.title}
+                        </h4>
+                      </div>
+                      <p className="text-xs text-[#52555E] leading-relaxed">
+                        {exp.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.article>
             </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1">
-                <h4 className="text-base font-semibold text-white">
-                  {EARLIER_PROJECT_NOKE_AI.name}
-                </h4>
-                <span className="px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                  {EARLIER_PROJECT_NOKE_AI.tag}
-                </span>
+
+            {/* Preserved Earlier Open-Source Project Footnote */}
+            <div className="rounded-2xl bg-white border border-[#121316]/10 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-9 h-9 rounded-xl bg-[#EFECE5] border border-[#121316]/10 flex items-center justify-center text-[#121316] shrink-0">
+                  <Terminal className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="text-sm font-bold text-[#121316]">
+                      {EARLIER_PROJECT_NOKE_AI.name}
+                    </h4>
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EFECE5] text-[#52555E]">
+                      {EARLIER_PROJECT_NOKE_AI.tag}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#52555E] mt-0.5">
+                    {EARLIER_PROJECT_NOKE_AI.description}
+                  </p>
+                </div>
               </div>
-              <p className="text-xs sm:text-sm text-neutral-400 font-light">
-                {EARLIER_PROJECT_NOKE_AI.description}
-              </p>
+
+              <a
+                href={EARLIER_PROJECT_NOKE_AI.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#121316] text-[#F7F5F0] hover:bg-[#D95D39] text-xs font-medium transition-colors shrink-0 self-start sm:self-center"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
-
-          <a
-            href={EARLIER_PROJECT_NOKE_AI.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs font-medium text-neutral-200 transition-colors shrink-0 self-start sm:self-center"
-          >
-            <Github className="w-3.5 h-3.5" />
-            <span>GitHub</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

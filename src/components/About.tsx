@@ -1,26 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { GraduationCap, Cpu, Compass, Users } from 'lucide-react';
+import { GraduationCap, MapPin, Calendar } from 'lucide-react';
+import { ABOUT_INTERESTS, EDUCATION_INFO } from '../data/portfolioData';
 
-const FOCUS_PILLARS = [
-  {
-    icon: Cpu,
-    label: 'What I Build',
-    value: 'Web apps, Android apps, AI-powered tools, and experimental software',
-  },
-  {
-    icon: Compass,
-    label: 'Core Interests',
-    value: 'AI development, Google technologies, cloud platforms, software engineering & cybersecurity fundamentals',
-  },
-  {
-    icon: Users,
-    label: 'Community',
-    value: 'Active participant in developer communities, workshops, and technical learning programs',
-  },
-];
-
-// Set to '/portrait.jpg' after placing your portrait photo in public/portrait.jpg
+// Replace with '/portrait.jpg' after placing your real photograph in public/portrait.jpg
 const PORTRAIT_SRC: string | null = null;
 
 export default function About() {
@@ -29,161 +12,171 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto"
+      className="relative charcoal-surface py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-12 overflow-hidden"
     >
-      <div className="section-divider h-px w-full mb-20 sm:mb-24" />
+      <div className="absolute inset-0 bg-editorial-grid-dark opacity-60 pointer-events-none" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left Column: Portrait / Identity Glass Card */}
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Section Index Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.75, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="lg:col-span-5"
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-12 sm:mb-16 border-b border-white/10 font-mono text-xs uppercase tracking-[0.18em] text-[#9DA1AC]"
         >
-          <div className="h-[420px] sm:h-[500px] lg:h-[560px] rounded-[2rem] overflow-hidden glass-panel group relative">
-            {portraitAvailable && PORTRAIT_SRC ? (
-              <div className="absolute inset-0 bg-neutral-900">
-                <img
-                  src={PORTRAIT_SRC}
-                  alt="Abel Dan Wilson"
-                  onError={() => setPortraitAvailable(false)}
-                  className="w-full h-full object-cover opacity-85 group-hover:opacity-95 group-hover:scale-[1.03] transition-all duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/35 to-transparent" />
-              </div>
-            ) : (
-              /* Refined Architectural Fallback when /portrait.jpg is absent */
-              <div className="absolute inset-0 bg-neutral-950 flex flex-col justify-between p-7 sm:p-9">
-                <div className="absolute inset-0 bg-subtle-grid opacity-50 pointer-events-none" />
-                <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/[0.12] rounded-full blur-[90px] pointer-events-none" />
-                <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500/[0.08] rounded-full blur-[90px] pointer-events-none" />
+          <span className="text-[#D95D39]">01 / About Me</span>
+          <span>Student &amp; Independent Builder</span>
+        </motion.div>
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-400">
-                    Profile / 2026
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-[11px]">
-                    BCA 2025–2028
-                  </span>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Editorial Portrait Frame */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="rounded-[2rem] bg-[#14161B] border border-white/10 overflow-hidden shadow-2xl">
+              {/* Portrait Aspect Stage */}
+              <div className="relative aspect-[4/4.6] bg-[#101217] overflow-hidden">
+                {portraitAvailable && PORTRAIT_SRC ? (
+                  <>
+                    <img
+                      src={PORTRAIT_SRC}
+                      alt="Portrait of Abel Dan Wilson"
+                      loading="lazy"
+                      onError={() => setPortraitAvailable(false)}
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C0D10]/70 via-transparent to-transparent" />
+                  </>
+                ) : (
+                  /* Editorial Portrait Frame Placeholder (no generated person) */
+                  <div className="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+                    <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#D95D39]/14 rounded-full blur-[85px] pointer-events-none" />
+                    <div className="absolute -bottom-24 -left-16 w-64 h-64 bg-sky-500/8 rounded-full blur-[85px] pointer-events-none" />
 
-                <div className="relative z-10 my-auto py-8">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-neutral-900/90 border border-white/10 shadow-2xl flex items-center justify-center mb-6">
-                    <span className="text-3xl sm:text-4xl font-black tracking-tighter">
-                      <span className="text-white">A.</span>
-                      <span className="text-amber-500">DW</span>
-                    </span>
+                    {/* Studio Viewfinder Corners */}
+                    <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9DA1AC]">
+                      <span>Portrait Frame</span>
+                      <span>Bengaluru, IN</span>
+                    </div>
+
+                    <div className="relative z-10 my-auto flex flex-col items-center text-center py-6">
+                      <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full border border-white/15 bg-[#181B22] flex items-center justify-center mb-6 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
+                        <div className="absolute inset-2 rounded-full border border-dashed border-white/10" />
+                        <span className="font-editorial italic text-5xl sm:text-6xl text-[#F5F4F0] tracking-tight">
+                          A<span className="text-[#D95D39]">.</span>W
+                        </span>
+                      </div>
+                      <p className="text-lg font-semibold text-white tracking-tight">
+                        Abel Dan Wilson
+                      </p>
+                      <p className="font-mono text-[11px] text-[#9DA1AC] mt-1">
+                        Portrait placeholder — ready for real photo
+                      </p>
+                    </div>
+
+                    <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.16em] text-[#9DA1AC]">
+                      <span>BCA • IoT Elective</span>
+                      <span>2025–2028</span>
+                    </div>
                   </div>
-                  <p className="font-mono text-xs text-neutral-400 uppercase tracking-[0.18em] mb-2">
-                    Koshys Institute of Management
-                  </p>
-                  <p className="text-sm text-neutral-300 leading-relaxed max-w-xs">
-                    Bachelor of Computer Applications with an Internet of Things (IoT) elective.
-                  </p>
-                </div>
-
-                <div className="relative z-10 h-16" />
+                )}
               </div>
-            )}
 
-            {/* Bottom Caption Overlay */}
-            <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 right-6 sm:right-8 z-10">
-              <div className="p-4 sm:p-5 rounded-2xl bg-neutral-950/75 backdrop-blur-md border border-white/10">
-                <p className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                  Abel Dan Wilson
-                </p>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-xs sm:text-sm text-neutral-300">
-                  <span className="inline-flex items-center gap-1.5 text-amber-400 font-medium">
-                    <GraduationCap className="w-4 h-4 shrink-0" />
-                    BCA (IoT Elective)
+              {/* Verified Academic Meta Bar */}
+              <div className="p-5 sm:p-6 bg-[#14161B] border-t border-white/[0.08] space-y-2.5">
+                <div className="flex items-start gap-2.5 text-sm text-[#F5F4F0]">
+                  <GraduationCap className="w-4 h-4 text-[#D95D39] shrink-0 mt-0.5" />
+                  <span className="font-medium leading-snug">
+                    {EDUCATION_INFO.program} ({EDUCATION_INFO.elective})
                   </span>
-                  <span className="text-neutral-600">•</span>
-                  <span>Bengaluru</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#9DA1AC]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-neutral-500" />
+                    {EDUCATION_INFO.institution}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono">
+                    <Calendar className="w-3.5 h-3.5 text-neutral-500" />
+                    {EDUCATION_INFO.period}
+                  </span>
                 </div>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Right Column: Narrative & Verified Highlights */}
-        <div className="lg:col-span-7 space-y-8">
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.55 }}
-              className="text-amber-500 font-mono text-xs uppercase tracking-[0.2em] font-semibold mb-3"
-            >
-              01 / Background
-            </motion.p>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.65, delay: 0.06 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter mb-6 leading-[1.02]"
-            >
-              About <span className="text-gradient">Me.</span>
-            </motion.h2>
-
+          {/* Right Column: Editorial Narrative & Interests Index */}
+          <div className="lg:col-span-7 space-y-10">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: 0.12 }}
-              className="space-y-4 text-base sm:text-lg text-neutral-300 leading-relaxed font-light"
+              transition={{ duration: 0.7 }}
+              className="space-y-6"
             >
-              <p>
-                I&apos;m a <span className="text-white font-medium">Bachelor of Computer Applications (BCA)</span> student
-                with an <span className="text-white font-medium">Internet of Things (IoT)</span> elective,
-                studying at <span className="text-white font-medium">Koshys Institute of Management, Bengaluru</span> (2025–2028).
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#F5F4F0]">
+                Building across{' '}
+                <span className="font-editorial italic font-normal text-[#E67856]">
+                  software, AI, and interactive worlds.
+                </span>
+              </h2>
+
+              <div className="space-y-4 text-base sm:text-lg text-[#B5B9C4] font-light leading-relaxed">
+                <p>
+                  I am a Bachelor of Computer Applications (BCA) student pursuing an
+                  Internet of Things (IoT) elective at{' '}
+                  <span className="text-[#F5F4F0] font-medium">
+                    Koshys Institute of Management, Bengaluru
+                  </span>{' '}
+                  (2025–2028).
+                </p>
+                <p>
+                  As an independent technology builder, I spend my time learning by
+                  shipping — from Gemini-powered financial research software on Google
+                  Cloud Run and real-time Web/Android apps to original 2D puzzle
+                  platformer mechanics and experimental browser prototypes.
+                </p>
+                <p>
+                  Alongside my studies, I participate actively in developer communities,
+                  technical sessions, and AI agent workshops to stay close to how modern
+                  software is designed and built.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Structured Interests Index */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="pt-8 border-t border-white/10"
+            >
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9DA1AC] mb-5">
+                Areas of Exploration &amp; Interest
               </p>
-              <p>
-                Outside the classroom, I learn by building — shipping web applications,
-                Android applications, AI-powered tools, and experimental browser software.
-                My curiosity centers on AI development, Google technologies, cloud platforms,
-                software engineering, and cybersecurity fundamentals.
-              </p>
-              <p className="text-neutral-400">
-                I also stay closely involved in developer communities and technical learning
-                programs, collaborating with peers and exploring how modern cloud and AI
-                tooling come together in real projects.
-              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                {ABOUT_INTERESTS.map((interest, idx) => (
+                  <div
+                    key={interest}
+                    className="flex items-center justify-between py-2.5 border-b border-white/[0.07] group"
+                  >
+                    <span className="text-sm sm:text-base text-[#E4E6EC] group-hover:text-white transition-colors">
+                      {interest}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#6E7382] group-hover:text-[#D95D39] transition-colors">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </div>
-
-          {/* Structured Focus Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.7, delay: 0.18 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
-          >
-            {FOCUS_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.label}
-                  className="glass-card p-4 sm:p-5 flex flex-col gap-2.5"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <p className="text-xs font-mono uppercase tracking-[0.14em] text-neutral-400">
-                    {pillar.label}
-                  </p>
-                  <p className="text-sm text-neutral-200 leading-relaxed font-normal">
-                    {pillar.value}
-                  </p>
-                </div>
-              );
-            })}
-          </motion.div>
         </div>
       </div>
     </section>

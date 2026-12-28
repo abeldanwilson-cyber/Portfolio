@@ -1,74 +1,145 @@
-import { Activity, ShieldCheck, Sparkles, Database, TrendingUp } from 'lucide-react';
+import { useState } from 'react';
+import {
+  Activity,
+  Cloud,
+  Database,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+} from 'lucide-react';
 
-const ANALYSIS_MODULES = [
-  { label: 'Price Action', tag: '1Y Chart' },
-  { label: 'Fundamentals', tag: 'Structured' },
-  { label: 'Risk Analysis', tag: 'Evaluated' },
-  { label: 'Market Outlook', tag: 'Gemini Brief' },
-];
+const RESEARCH_VIEWS = [
+  {
+    id: 'research',
+    label: 'Research Brief',
+    eyebrow: 'Gemini-Powered Analysis',
+    summary:
+      'Combines NSE historical market series, technical signals, and Gemini research synthesis into structured analytical sections.',
+    modules: [
+      { name: 'Price Action', tag: '1Y Chart' },
+      { name: 'Fundamentals', tag: 'Evaluated' },
+      { name: 'Risk Analysis', tag: 'Structured' },
+      { name: 'Market Outlook', tag: 'AI Brief' },
+    ],
+  },
+  {
+    id: 'pipeline',
+    label: 'System Pipeline',
+    eyebrow: 'Cloud Run Architecture',
+    summary:
+      'FastAPI backend fetches NSE data via yfinance, applies caching to reduce redundant lookups, and returns reliability verdicts.',
+    modules: [
+      { name: 'yfinance Data', tag: 'NSE Feed' },
+      { name: 'Data Caching', tag: 'FastAPI' },
+      { name: 'Gemini API', tag: 'Synthesis' },
+      { name: 'Cloud Run', tag: 'asia-south1' },
+    ],
+  },
+] as const;
 
 export default function NokeMarketsVisual() {
-  return (
-    <div
-      aria-label="NOKE Markets interface preview"
-      className="relative rounded-2xl bg-[#070b0f]/95 border border-white/10 overflow-hidden shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]"
-    >
-      {/* Subtle Ambient Accent */}
-      <div className="absolute -top-20 -right-16 w-56 h-56 bg-emerald-500/10 rounded-full blur-[70px] pointer-events-none" />
-      <div className="absolute -bottom-20 -left-16 w-56 h-56 bg-amber-500/[0.07] rounded-full blur-[70px] pointer-events-none" />
+  const [activeTab, setActiveTab] = useState<'research' | 'pipeline'>('research');
+  const current =
+    RESEARCH_VIEWS.find((v) => v.id === activeTab) ?? RESEARCH_VIEWS[0];
 
-      {/* Top Terminal Bar */}
-      <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.07] bg-white/[0.02]">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-          <span className="font-mono text-[11px] font-medium tracking-wider uppercase text-neutral-200 truncate">
-            NOKE Markets / NSE
+  return (
+    <div className="rounded-3xl bg-[#0D1216] border border-white/10 overflow-hidden shadow-[0_28px_70px_-30px_rgba(0,0,0,0.95)]">
+      {/* Museum-Grade Abstract Architectural Header Artwork (Decorative — not a screenshot) */}
+      <div className="relative h-48 sm:h-56 overflow-hidden border-b border-white/10">
+        <img
+          src="/assets/noke-editorial-art.jpg"
+          alt="Abstract smoked-glass and emerald light sculpture representing structured financial research"
+          loading="lazy"
+          className="w-full h-full object-cover object-center scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1216] via-[#0D1216]/35 to-transparent" />
+
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0F12]/80 backdrop-blur-md border border-white/12 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-200">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            NSE Research Engine
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B0F12]/80 backdrop-blur-md border border-emerald-500/25 font-mono text-[10px] text-emerald-300">
+            <Cloud className="w-3 h-3" />
+            asia-south1
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 font-mono text-[10px] text-emerald-300 shrink-0">
-          asia-south1
-        </span>
-      </div>
 
-      {/* Main Chart Canvas */}
-      <div className="relative z-10 p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
-              One-Year Historical View
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300/90">
+              Conceptual Visual
             </p>
-            <p className="text-sm font-semibold text-white mt-0.5 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Technical Signals &amp; Price Action</span>
+            <p className="text-sm sm:text-base font-semibold text-white">
+              Signal Clarity &amp; Evidence Synthesis
             </p>
           </div>
-          <span className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-neutral-300">
-            1Y Window
-          </span>
+
+          {/* Interactive View Switcher */}
+          <div
+            role="tablist"
+            aria-label="NOKE Markets inspection mode"
+            className="inline-flex p-1 rounded-full bg-[#0B0F12]/85 backdrop-blur-md border border-white/12"
+          >
+            {RESEARCH_VIEWS.map((view) => {
+              const selected = activeTab === view.id;
+              return (
+                <button
+                  key={view.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(view.id)}
+                  className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                    selected
+                      ? 'bg-emerald-500 text-[#07110D] font-semibold'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  {view.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Technical Architecture & Illustrative Signal Panel */}
+      <div className="p-5 sm:p-6 space-y-5">
+        <div className="space-y-1.5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">
+            {current.eyebrow}
+          </p>
+          <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
+            {current.summary}
+          </p>
         </div>
 
-        {/* Stylized Market Chart SVG (Illustrative — zero fabricated figures) */}
-        <div className="relative rounded-xl bg-neutral-950/80 border border-white/[0.06] p-3 mb-4 overflow-hidden">
+        {/* Illustrative 1-Year Signal Curve (Non-numeric, schematic) */}
+        <div className="rounded-2xl bg-[#080B0E] border border-white/[0.07] p-3.5">
+          <div className="flex items-center justify-between mb-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-200">
+              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+              One-Year Historical Signal Schematic
+            </span>
+            <span className="font-mono text-[10px] text-neutral-500">
+              Illustrative Diagram
+            </span>
+          </div>
+
           <svg
-            viewBox="0 0 360 128"
-            className="w-full h-28 sm:h-32 overflow-visible"
+            viewBox="0 0 360 88"
+            className="w-full h-20 overflow-visible"
             role="img"
-            aria-label="Illustrative one-year stock trend chart with technical signal markers"
+            aria-label="Illustrative one-year historical signal diagram"
           >
             <defs>
-              <linearGradient id="nokeAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10b981" stopOpacity="0.26" />
-                <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
-              </linearGradient>
-              <linearGradient id="nokeLineGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#34d399" stopOpacity="0.65" />
-                <stop offset="60%" stopColor="#10b981" stopOpacity="1" />
-                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.95" />
+              <linearGradient id="nokeEditorialArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#10B981" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
               </linearGradient>
             </defs>
-
-            {/* Horizontal Gridlines */}
-            {[22, 52, 82, 112].map((y) => (
+            {[18, 44, 70].map((y) => (
               <line
                 key={y}
                 x1="0"
@@ -79,97 +150,59 @@ export default function NokeMarketsVisual() {
                 strokeDasharray="3 4"
               />
             ))}
-
-            {/* Secondary Reference Trend Line */}
             <path
-              d="M 4 98 Q 92 86, 178 68 T 356 36"
-              fill="none"
-              stroke="rgba(245,158,11,0.35)"
-              strokeWidth="1.25"
-              strokeDasharray="4 4"
+              d="M 4 72 L 42 66 L 78 58 L 116 62 L 154 44 L 194 49 L 234 32 L 274 37 L 314 21 L 356 16 L 356 84 L 4 84 Z"
+              fill="url(#nokeEditorialArea)"
             />
-
-            {/* Area Fill */}
             <path
-              d="M 4 102 L 32 95 L 58 100 L 88 82 L 118 88 L 148 68 L 178 74 L 210 54 L 238 62 L 270 42 L 302 48 L 330 28 L 356 22 L 356 124 L 4 124 Z"
-              fill="url(#nokeAreaGrad)"
-            />
-
-            {/* Primary Price Action Path */}
-            <path
-              d="M 4 102 L 32 95 L 58 100 L 88 82 L 118 88 L 148 68 L 178 74 L 210 54 L 238 62 L 270 42 L 302 48 L 330 28 L 356 22"
+              d="M 4 72 L 42 66 L 78 58 L 116 62 L 154 44 L 194 49 L 234 32 L 274 37 L 314 21 L 356 16"
               fill="none"
-              stroke="url(#nokeLineGrad)"
-              strokeWidth="2.2"
+              stroke="#10B981"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-
-            {/* Signal Markers */}
-            <circle cx="88" cy="82" r="3.5" fill="#10b981" />
-            <circle cx="88" cy="82" r="7" fill="#10b981" fillOpacity="0.18" />
-
-            <circle cx="210" cy="54" r="3.5" fill="#10b981" />
-            <circle cx="210" cy="54" r="7" fill="#10b981" fillOpacity="0.18" />
-
-            <circle cx="330" cy="28" r="3.5" fill="#f59e0b" />
-            <circle cx="330" cy="28" r="7.5" fill="#f59e0b" fillOpacity="0.2" />
+            <circle cx="154" cy="44" r="3.5" fill="#10B981" />
+            <circle cx="234" cy="32" r="3.5" fill="#10B981" />
+            <circle cx="314" cy="21" r="3.5" fill="#E67856" />
           </svg>
-
-          {/* Chart Legend Strip */}
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.05] font-mono text-[10px] text-neutral-500">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-0.5 bg-emerald-400 inline-block" />
-              Price Series (yfinance)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-0.5 bg-amber-400/70 inline-block" />
-              Signal Overlay
-            </span>
-          </div>
         </div>
 
-        {/* Analytical Pillar Grid */}
-        <div className="grid grid-cols-2 gap-2 mb-3">
-          {ANALYSIS_MODULES.map((mod) => (
+        {/* Dynamic Module Cards */}
+        <div className="grid grid-cols-2 gap-2.5">
+          {current.modules.map((mod) => (
             <div
-              key={mod.label}
-              className="px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.06] flex items-center justify-between gap-2"
+              key={mod.name}
+              className="px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-between gap-2"
             >
-              <span className="text-xs font-medium text-neutral-200 truncate">
-                {mod.label}
+              <span className="text-xs font-medium text-neutral-100 truncate">
+                {mod.name}
               </span>
-              <span className="font-mono text-[10px] text-neutral-400 shrink-0">
+              <span className="font-mono text-[10px] text-emerald-300/90 shrink-0">
                 {mod.tag}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Gemini Research Synthesis Footer */}
-        <div className="p-3 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="text-xs font-medium text-neutral-100">
-              Gemini Research Brief
-            </span>
-          </div>
-          <div className="flex items-center gap-2 font-mono text-[10px]">
-            <span className="inline-flex items-center gap-1 text-neutral-300">
-              <Database className="w-3 h-3 text-emerald-400" />
-              Cached
-            </span>
-            <span className="text-neutral-600">•</span>
-            <span className="inline-flex items-center gap-1 text-emerald-300">
-              <ShieldCheck className="w-3 h-3" />
-              Reliability Verdict
-            </span>
-            <span className="text-neutral-600 hidden sm:inline">•</span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-neutral-400">
-              <Activity className="w-3 h-3" />
-              FastAPI
-            </span>
-          </div>
+        {/* Status Strip */}
+        <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-neutral-400">
+          <span className="inline-flex items-center gap-1.5 text-neutral-200">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            Gemini API
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Database className="w-3 h-3 text-emerald-400/80" />
+            Data Caching
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="w-3 h-3 text-emerald-400/80" />
+            Reliability Verdicts
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Activity className="w-3 h-3 text-emerald-400/80" />
+            FastAPI
+          </span>
         </div>
       </div>
     </div>
