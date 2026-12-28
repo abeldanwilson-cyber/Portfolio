@@ -169,6 +169,7 @@ export const AFTERIMAGE_PROJECT = {
     'Interactive objects',
     'Expanded environments and challenges',
   ],
+  playUrl: 'https://play.unity.com/en/games/ffce0985-75d0-49c6-89e7-a91e4b7b6c62/afterimage',
 };
 
 export const AURA_PROJECT = {

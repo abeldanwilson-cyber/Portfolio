@@ -5,6 +5,7 @@ import {
   Check,
   Cloud,
   Film,
+  Gamepad2,
   Github,
   Music,
   Smartphone,
@@ -252,6 +253,19 @@ export default function Projects() {
                     <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
                       {AFTERIMAGE_PROJECT.type}
                     </span>
+                  </div>
+
+                  <div className="pt-2">
+                    <a
+                      href={AFTERIMAGE_PROJECT.playUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-400 text-[#050C1B] font-bold text-xs uppercase tracking-[0.14em] hover:bg-cyan-300 transition-all duration-300 hover:-translate-y-0.5"
+                    >
+                      <Gamepad2 className="w-4 h-4" />
+                      <span>Play on Unity Play</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
 
