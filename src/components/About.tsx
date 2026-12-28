@@ -1,81 +1,60 @@
 import { motion } from 'motion/react';
+import { EDUCATION, INTERESTS } from '../data/portfolioData';
 
 export default function About() {
   return (
-    <section id="about" className="py-24 sm:py-32 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        
-        {/* Left Column Image Card */}
-        <motion.div 
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="h-[480px] sm:h-[540px] lg:h-[620px] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden glass-panel group relative border border-white/10 shadow-2xl"
-        >
-          <div className="absolute inset-0 bg-neutral-900 flex items-center justify-center">
-             <img 
-               src="/portrait.jpg" 
-               alt="Abel Dan Wilson" 
-               className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" 
-             />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-          <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 text-white z-10">
-            <p className="text-2xl sm:text-3xl font-bold">Abel Dan Wilson</p>
-            <p className="text-amber-500 font-medium text-sm sm:text-base mt-1">Building AURA</p>
-          </div>
-        </motion.div>
+    <section
+      id="about"
+      className="bg-[#F6F4EF] text-[#141413] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24"
+    >
+      <div className="max-w-7xl mx-auto border-t border-[#141413]/14 pt-16 sm:pt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 4 Columns — Academic Coordinates */}
+          <div className="lg:col-span-4 space-y-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0E7490]">
+              About
+            </h2>
 
-        {/* Right Column Text */}
-        <div className="space-y-8 lg:space-y-10">
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="text-amber-500 text-xs uppercase tracking-widest font-semibold mb-3"
-            >
-              Background
-            </motion.p>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter mb-6 leading-tight"
-            >
-              About <br/><span className="text-gradient">Me.</span>
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="text-lg sm:text-2xl text-neutral-300 leading-relaxed font-light mb-8"
-            >
-              Second-year BCA student at Koshys Institute of Management Studies, Bengaluru. Originally from Pathanamthitta, Kerala. Building AURA while actively engaging with developer communities like GDG Cloud Bengaluru and Google Build with AI.
-            </motion.p>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="flex flex-wrap gap-3 sm:gap-4"
-            >
-              <div className="px-5 py-2.5 rounded-full bg-neutral-900/80 border border-white/10 text-white font-medium text-xs sm:text-sm tracking-wide">
-                2nd Year BCA
-              </div>
-              <div className="px-5 py-2.5 rounded-full bg-neutral-900/80 border border-white/10 text-white font-medium text-xs sm:text-sm tracking-wide">
-                Bengaluru, India
-              </div>
-              <div className="px-5 py-2.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-medium text-xs sm:text-sm tracking-wide">
-                Building AURA
-              </div>
-            </motion.div>
+            <div className="space-y-1.5 text-sm text-[#575652]">
+              <p className="font-medium text-[#141413]">{EDUCATION.degree}</p>
+              <p>{EDUCATION.institution}</p>
+              <p className="font-mono text-xs text-[#7C7A73] pt-1">
+                {EDUCATION.period} · {EDUCATION.status}
+              </p>
+            </div>
           </div>
+
+          {/* Right 8 Columns — Editorial Narrative & Interests */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-8 space-y-8"
+          >
+            <p className="font-serif-editorial text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.35] tracking-[-0.015em] text-[#141413]">
+              I am a Computer Applications student in Bengaluru who learns by building —
+              moving between AI tools, cloud deployments, mobile apps, and original game
+              mechanics to turn technical curiosity into working software.
+            </p>
+
+            <p className="text-base text-[#575652] leading-[1.8] max-w-2xl">
+              Currently pursuing a Bachelor of Computer Applications with an Internet of
+              Things (IoT) elective at Koshys Institute of Management (2025–2028), I
+              spend my time outside coursework building independent projects and learning
+              alongside developer communities in Bengaluru.
+            </p>
+
+            {/* Unboxed Typographic Interests List */}
+            <div className="pt-8 border-t border-[#141413]/12 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
+              <p className="sm:col-span-3 text-xs font-medium text-[#7C7A73]">
+                Interests
+              </p>
+              <p className="sm:col-span-9 text-sm sm:text-[15px] text-[#141413] leading-[1.8]">
+                {INTERESTS.join(' · ')}
+              </p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
