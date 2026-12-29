@@ -7,10 +7,11 @@ import {
   Film,
   Gamepad2,
   Github,
-  Globe,
   Keyboard,
+  Lock,
   Music,
   Palette,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Terminal,
@@ -19,15 +20,15 @@ import {
 import {
   AFTERIMAGE_PROJECT,
   AI_STUDIO_EXPERIMENTS,
-  AURA_PROJECT,
   EARLIER_PROJECT_NOKE_AI,
   NOKE_MARKETS,
   OMNIWIRE_PROJECT,
+  SPOKE_PROJECT,
   type ExperimentalProject,
 } from '../data/portfolioData';
 import NokeMarketsVisual from './visuals/NokeMarketsVisual';
 import AfterimageVisual from './visuals/AfterimageVisual';
-import AuraVisual from './visuals/AuraVisual';
+import SpokeVisual from './visuals/SpokeVisual';
 import OmniwireVisual from './visuals/OmniwireVisual';
 
 function ExperimentIcon({ kind }: { kind: ExperimentalProject['icon'] }) {
@@ -96,10 +97,10 @@ export default function Projects() {
               02 AFTERIMAGE
             </a>
             <a
-              href="#project-aura"
+              href="#project-spoke"
               className="px-3.5 py-1.5 rounded-full bg-white border border-[#121316]/12 text-[#121316] hover:border-[#121316]/35 transition-colors"
             >
-              03 AURA
+              03 Spoke
             </a>
             <a
               href="#project-other"
@@ -429,10 +430,10 @@ export default function Projects() {
           </motion.article>
 
           {/* ============================================================
-              FEATURED PROJECT 03 — AURA (Gallery-White Editorial Product Stage)
+              FEATURED PROJECT 03 — SPOKE (Gallery-White Editorial Product Stage)
              ============================================================ */}
           <motion.article
-            id="project-aura"
+            id="project-spoke"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
@@ -442,7 +443,7 @@ export default function Projects() {
             {/* Full-Bleed Widescreen Frosted-Glass Sculpture Header */}
             <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-[#EFECE5] overflow-hidden">
               <img
-                src="/assets/aura-editorial-art.jpg"
+                src="/assets/spoke-editorial-art.jpg"
                 alt="Editorial frosted-glass sculpture of two interlocking translucent wave ribbons with indigo and amber light refractions on travertine"
                 loading="lazy"
                 className="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
@@ -453,22 +454,22 @@ export default function Projects() {
               <div className="hidden lg:flex absolute top-5 left-6 right-6 items-center justify-between gap-3 pointer-events-none">
                 <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#121316]/10">
                   <span className="font-mono text-xs font-semibold text-indigo-600">
-                    {AURA_PROJECT.number}
+                    {SPOKE_PROJECT.number}
                   </span>
                   <span className="text-[#121316]/20">/</span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#121316]">
-                    {AURA_PROJECT.status}
+                    {SPOKE_PROJECT.status}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#121316]/10 font-mono text-[11px] text-[#121316]">
-                    <Globe className="w-3.5 h-3.5 text-indigo-600" />
-                    Web
+                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                    Post-Quantum E2EE
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#121316]/10 font-mono text-[11px] text-[#121316]">
-                    <Smartphone className="w-3.5 h-3.5 text-indigo-600" />
-                    Android
+                    <Lock className="w-3.5 h-3.5 text-indigo-600" />
+                    Zero-Knowledge
                   </span>
                 </div>
               </div>
@@ -481,62 +482,75 @@ export default function Projects() {
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2 lg:hidden">
                     <span className="font-mono text-xs font-semibold text-indigo-600">
-                      {AURA_PROJECT.number}
+                      {SPOKE_PROJECT.number}
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 font-mono text-[10px] uppercase tracking-wider text-indigo-700">
-                      {AURA_PROJECT.status}
+                      {SPOKE_PROJECT.status}
                     </span>
                   </div>
 
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     <h3 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-none text-[#121316]">
-                      {AURA_PROJECT.name}
+                      {SPOKE_PROJECT.name}
                     </h3>
                     <span className="font-editorial italic text-xl sm:text-2xl text-indigo-600">
-                      {AURA_PROJECT.date}
+                      {SPOKE_PROJECT.tagline}
                     </span>
                   </div>
                 </div>
 
-                <a
-                  href={AURA_PROJECT.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#121316] text-[#F7F5F0] font-semibold text-xs uppercase tracking-[0.14em] hover:bg-indigo-600 transition-all duration-300 shadow-[0_14px_30px_-14px_rgba(18,19,22,0.4)] hover:-translate-y-0.5 shrink-0 self-start md:self-end"
-                >
-                  <span>Open AURA</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                <div className="flex flex-wrap items-center gap-3 shrink-0 self-start md:self-end">
+                  <a
+                    href={SPOKE_PROJECT.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#121316] text-[#F7F5F0] font-semibold text-xs uppercase tracking-[0.14em] hover:bg-indigo-600 transition-all duration-300 shadow-[0_14px_30px_-14px_rgba(18,19,22,0.4)] hover:-translate-y-0.5"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+
+                  <a
+                    href={SPOKE_PROJECT.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#F7F5F0] text-[#121316] border border-[#121316]/15 font-semibold text-xs uppercase tracking-[0.14em] hover:border-[#121316]/35 hover:bg-[#EFECE5] transition-all duration-300 hover:-translate-y-0.5"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
 
-              {/* 2-Column Body: Story & Features Left, Interactive Channel Explorer Right */}
+              {/* 2-Column Body: Story & Key Highlights Left, Interactive Architecture Explorer Right */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
                 <div className="lg:col-span-5 flex flex-col justify-between gap-7">
                   <div className="space-y-6">
                     <p className="text-base sm:text-lg text-[#3D4047] leading-relaxed">
-                      {AURA_PROJECT.description}
+                      {SPOKE_PROJECT.description}
                     </p>
 
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#52555E] mb-3">
-                        Verified Features
+                        Key Highlights
                       </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {AURA_PROJECT.features.map((feature) => (
-                          <div
-                            key={feature}
-                            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#121316]/[0.08] text-xs sm:text-sm font-medium text-[#121316]"
+                      <ul className="space-y-2.5">
+                        {SPOKE_PROJECT.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#121316] leading-relaxed"
                           >
-                            <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                            <span>{feature}</span>
-                          </div>
+                            <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-1" />
+                            <span>{highlight}</span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-[#121316]/[0.08]">
-                    {AURA_PROJECT.technologies.map((tech) => (
+                    {SPOKE_PROJECT.technologies.map((tech) => (
                       <span
                         key={tech}
                         className="px-3.5 py-1 rounded-full bg-[#EFECE5] border border-[#121316]/10 font-mono text-[11px] text-[#121316]"
@@ -548,7 +562,7 @@ export default function Projects() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <AuraVisual />
+                  <SpokeVisual />
                 </div>
               </div>
             </div>

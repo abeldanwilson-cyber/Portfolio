@@ -80,13 +80,13 @@ export const HERO_FEATURED_PREVIEWS: HeroFeaturedPreview[] = [
     accent: '#22D3EE',
   },
   {
-    id: 'aura',
-    anchor: '#project-aura',
+    id: 'spoke',
+    anchor: '#project-spoke',
     index: '03',
-    title: 'AURA',
-    category: 'Web & Android Messaging',
+    title: 'Spoke',
+    category: 'Post-Quantum Encrypted Messaging',
     summary:
-      'Real-time individual chat and group messaging application built with React, Firebase, and Capacitor.',
+      'Zero-Knowledge, Post-Quantum encrypted 1-to-1 and group messaging app with client-side ML-KEM-768 + X25519 keys.',
     accent: '#4F46E5',
   },
 ];
@@ -172,21 +172,29 @@ export const AFTERIMAGE_PROJECT = {
   playUrl: 'https://play.unity.com/en/games/ffce0985-75d0-49c6-89e7-a91e4b7b6c62/afterimage',
 };
 
-export const AURA_PROJECT = {
+export const SPOKE_PROJECT = {
   number: '03',
-  status: 'Featured Product',
-  name: 'AURA',
-  date: 'August 2026',
+  status: 'Live · 2026',
+  name: 'Spoke',
+  tagline: 'Zero-Knowledge, Post-Quantum Encrypted Messaging App',
   description:
-    'A real-time chat and group messaging application for Web and Android.',
-  features: [
-    'Real-time chat',
-    'Group messaging',
-    'Web application',
-    'Android application',
+    "Private 1-to-1 and group messaging built with client-side Hybrid Post-Quantum End-to-End Encryption (ML-KEM-768 + X25519 and AES-256-GCM). Keys stay strictly on the user's device, with Safety Number verification, PBKDF2 PIN lock, disappearing messages, and zero-knowledge push notifications.",
+  highlights: [
+    'Hybrid Post-Quantum E2EE (ML-KEM-768 + X25519 + AES-256-GCM with AAD) and automatic group key rotation.',
+    'Local IndexedDB keystore + PBKDF2-SHA256 PIN lock (310,000 rounds).',
+    'Zero-Knowledge TypeScript serverless API with token verification, rate limiting, strict CSP/HSTS and automated expired-message purge.',
+    'Hardened default-deny Firestore security rules — zero plaintext stored on the server.',
   ],
-  technologies: ['React', 'Firebase', 'Capacitor'],
-  liveUrl: 'https://aurachat.ai.studio/',
+  technologies: [
+    'React',
+    'TypeScript',
+    'Vite',
+    'Firebase',
+    'Vercel Serverless',
+    '@noble/post-quantum',
+  ],
+  liveUrl: 'https://usespoke.vercel.app',
+  githubUrl: 'https://github.com/abeldanwilson-cyber/CHAT-BOT',
 };
 
 export const OMNIWIRE_PROJECT = {
