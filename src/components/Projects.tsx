@@ -7,10 +7,13 @@ import {
   Film,
   Gamepad2,
   Github,
+  Keyboard,
   Music,
+  Palette,
   Smartphone,
   Sparkles,
   Terminal,
+  User,
 } from 'lucide-react';
 import {
   AFTERIMAGE_PROJECT,
@@ -204,7 +207,7 @@ export default function Projects() {
           </motion.article>
 
           {/* ============================================================
-              FEATURED PROJECT 02 — AFTERIMAGE (Wide Immersive Midnight Game Chapter)
+              FEATURED PROJECT 02 — AFTERIMAGE (Full-Width Cinematic Key-Art Showcase)
              ============================================================ */}
           <motion.article
             id="project-afterimage"
@@ -212,60 +215,137 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="scroll-mt-24 rounded-[2.25rem] bg-[#060D1C] text-[#F0F7FF] border border-cyan-400/20 shadow-[0_32px_80px_-34px_rgba(6,13,28,0.6)] overflow-hidden"
+            className="group scroll-mt-24 rounded-[2.25rem] bg-[#060C18] text-[#F0F7FF] border border-cyan-400/20 shadow-[0_36px_90px_-34px_rgba(4,9,20,0.75)] overflow-hidden"
           >
-            <div className="p-6 sm:p-10 lg:p-12 space-y-10">
-              {/* Top Wide Split: Story & Interactive Echo Stage */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div className="lg:col-span-5 space-y-5">
-                  <div className="flex flex-wrap items-center gap-2.5">
+            {/* Full-Bleed Widescreen 16:9 Key Art Stage */}
+            <div className="relative aspect-[16/9] w-full bg-[#050911] overflow-hidden">
+              <img
+                src="/assets/afterimage-key-art.jpg"
+                alt="AFTERIMAGE key art depicting a runner leaving three ghost-like echoes across a stone bridge"
+                loading="lazy"
+                className="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.018]"
+              />
+
+              {/* Subtle Top & Bottom Atmospheric Vignettes (keeps runner & title crystal clear) */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#060C18]/40 via-transparent to-[#060C18] pointer-events-none" />
+
+              {/* Desktop Corner Spec Pills (lg+ only — keeps key art unobstructed on mobile & tablet) */}
+              <div className="hidden lg:flex absolute top-5 left-6 right-6 items-center justify-between gap-3 pointer-events-none">
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#060C18]/75 backdrop-blur-md border border-white/15">
+                  <span className="font-mono text-xs font-semibold text-cyan-400">
+                    {AFTERIMAGE_PROJECT.number}
+                  </span>
+                  <span className="text-white/25">/</span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-100">
+                    {AFTERIMAGE_PROJECT.category}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#060C18]/75 backdrop-blur-md border border-white/15 font-mono text-[11px] text-slate-200">
+                    <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
+                    {AFTERIMAGE_PROJECT.platform}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#060C18]/75 backdrop-blur-md border border-white/15 font-mono text-[11px] text-slate-200">
+                    <User className="w-3.5 h-3.5 text-cyan-400" />
+                    {AFTERIMAGE_PROJECT.type}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Theatrical Body Seamlessly Melting From the Key Art */}
+            <div className="relative z-10 px-6 sm:px-10 lg:px-12 pb-8 sm:pb-12 pt-5 sm:pt-7 space-y-10">
+              {/* Title & Primary Action Header */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-cyan-400/15">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 lg:hidden">
                     <span className="font-mono text-xs font-semibold text-cyan-400">
                       {AFTERIMAGE_PROJECT.number}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-cyan-400/12 border border-cyan-400/25 font-mono text-[11px] uppercase tracking-wider text-cyan-300">
+                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-400/12 border border-cyan-400/25 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
                       {AFTERIMAGE_PROJECT.category}
                     </span>
                   </div>
 
-                  <div>
-                    <h3 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-none text-white mb-2.5">
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <h3 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-none text-white">
                       {AFTERIMAGE_PROJECT.name}
                     </h3>
-                    <p className="font-editorial italic text-xl sm:text-2xl text-cyan-300/95">
+                    <p className="font-editorial italic text-xl sm:text-2xl text-cyan-300">
                       {AFTERIMAGE_PROJECT.genre}
                     </p>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-200 font-light leading-relaxed">
-                    {AFTERIMAGE_PROJECT.summary}
-                  </p>
-                  <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
-                    {AFTERIMAGE_PROJECT.mechanicDetail}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-cyan-400/20 font-mono text-[11px] text-cyan-200">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/25 font-mono text-[11px] text-cyan-200">
                       {AFTERIMAGE_PROJECT.status}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
+                    <span className="lg:hidden px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
                       {AFTERIMAGE_PROJECT.platform}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
+                    <span className="lg:hidden px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
                       {AFTERIMAGE_PROJECT.type}
                     </span>
                   </div>
+                </div>
 
-                  <div className="pt-2">
-                    <a
-                      href={AFTERIMAGE_PROJECT.playUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-400 text-[#050C1B] font-bold text-xs uppercase tracking-[0.14em] hover:bg-cyan-300 transition-all duration-300 hover:-translate-y-0.5"
-                    >
-                      <Gamepad2 className="w-4 h-4" />
-                      <span>Play on Unity Play</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                <a
+                  href={AFTERIMAGE_PROJECT.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-cyan-400 text-[#050C1B] font-bold text-xs uppercase tracking-[0.14em] hover:bg-cyan-300 transition-all duration-300 shadow-[0_14px_34px_-12px_rgba(34,211,238,0.45)] hover:-translate-y-0.5 shrink-0 self-start md:self-end"
+                >
+                  <Gamepad2 className="w-4 h-4" />
+                  <span>Play on Unity Play</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+
+              {/* Story + Art Direction & Interactive 5-Second Echo Loop Explorer */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+                  <div className="space-y-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">
+                      Concept &amp; Core Mechanic
+                    </p>
+                    <p className="text-base sm:text-lg text-slate-100 font-light leading-relaxed">
+                      {AFTERIMAGE_PROJECT.summary}
+                    </p>
+                    <p className="text-sm text-slate-400 font-light leading-relaxed">
+                      {AFTERIMAGE_PROJECT.mechanicDetail}
+                    </p>
+                  </div>
+
+                  {/* In-Game Art Direction Specification */}
+                  <div className="rounded-2xl bg-[#0A1324]/85 border border-white/[0.08] p-5 space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-300">
+                        <Palette className="w-3.5 h-3.5 text-cyan-400" />
+                        In-Game Art Direction
+                      </span>
+                      <div className="flex items-center gap-3 font-mono text-[10px] text-slate-400">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#0C1F3F] border border-blue-400/40" />
+                          Midnight Blue
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-cyan-400" />
+                          Cyan
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {AFTERIMAGE_PROJECT.artDirection.map((trait) => (
+                        <span
+                          key={trait}
+                          className="px-2.5 py-1 rounded-lg bg-cyan-400/[0.07] border border-cyan-400/15 text-[11px] text-slate-200"
+                        >
+                          {trait}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
