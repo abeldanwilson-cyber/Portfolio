@@ -45,10 +45,10 @@ export default function AuraVisual() {
 
   return (
     <div
-      aria-label="AURA illustrative communication interface preview"
-      className="rounded-3xl bg-[#F7F5F0] border border-[#121316]/12 overflow-hidden shadow-[0_20px_50px_-28px_rgba(18,19,22,0.22)]"
+      aria-label="AURA interactive communication explorer"
+      className="h-full rounded-2xl bg-[#F7F5F0] border border-[#121316]/10 overflow-hidden flex flex-col"
     >
-      {/* Top Studio Product Chrome */}
+      {/* Top Product Chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-white border-b border-[#121316]/[0.08]">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
@@ -56,10 +56,10 @@ export default function AuraVisual() {
           </div>
           <div>
             <p className="text-xs font-bold tracking-tight text-[#121316] leading-none">
-              AURA
+              AURA Channels
             </p>
             <p className="font-mono text-[10px] text-[#52555E] mt-0.5">
-              Illustrative Product Preview
+              Interactive Concept Explorer
             </p>
           </div>
         </div>
@@ -77,11 +77,11 @@ export default function AuraVisual() {
       </div>
 
       {/* Interactive Split Conversation Surface */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 min-h-[270px]">
+      <div className="grid grid-cols-1 sm:grid-cols-12 flex-1 min-h-[250px]">
         {/* Left Thread Switcher */}
         <div className="sm:col-span-5 bg-[#EFECE5]/75 border-b sm:border-b-0 sm:border-r border-[#121316]/[0.08] p-3.5 space-y-2">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#52555E] px-2 pt-1">
-            Channels
+            Threads
           </p>
           {THREADS.map((thread) => {
             const isSelected = thread.id === selectedThreadId;

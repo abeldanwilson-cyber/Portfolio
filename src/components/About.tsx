@@ -3,8 +3,7 @@ import { motion } from 'motion/react';
 import { GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { ABOUT_INTERESTS, EDUCATION_INFO } from '../data/portfolioData';
 
-// Replace with '/portrait.jpg' after placing your real photograph in public/portrait.jpg
-const PORTRAIT_SRC: string | null = null;
+const PORTRAIT_SRC: string | null = '/portrait.jpg';
 
 export default function About() {
   const [portraitAvailable, setPortraitAvailable] = useState(Boolean(PORTRAIT_SRC));
@@ -40,17 +39,27 @@ export default function About() {
           >
             <div className="rounded-[2rem] bg-[#14161B] border border-white/10 overflow-hidden shadow-2xl">
               {/* Portrait Aspect Stage */}
-              <div className="relative aspect-[4/4.6] bg-[#101217] overflow-hidden">
+              <div className="relative aspect-[4/3] bg-[#101217] overflow-hidden">
                 {portraitAvailable && PORTRAIT_SRC ? (
                   <>
                     <img
                       src={PORTRAIT_SRC}
-                      alt="Portrait of Abel Dan Wilson"
+                      alt="Abel Dan Wilson at a Google Cloud developer event"
                       loading="lazy"
                       onError={() => setPortraitAvailable(false)}
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C0D10]/70 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#14161B] via-transparent to-transparent opacity-80" />
+                    <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2">
+                      <div>
+                        <p className="text-base sm:text-lg font-bold tracking-tight text-white">
+                          Abel Dan Wilson
+                        </p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E67856]">
+                          Bengaluru, India
+                        </p>
+                      </div>
+                    </div>
                   </>
                 ) : (
                   /* Editorial Portrait Frame Placeholder (no generated person) */
